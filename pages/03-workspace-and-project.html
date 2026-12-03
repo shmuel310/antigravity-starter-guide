@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Workspace 與 Project | Antigravity 零基礎入門指南</title>
+  <meta name="description" content="白話搞懂 Workspace 與新版 Project 的差別，一步步建立你的第一個 Project，並理解 Local Mode 與 New Worktree。"/>
+  <link rel="alternate" type="text/markdown" title="AI-Readable Markdown" href="../raw/03-workspace-and-project.md"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/tokens.css"/>
+  <link rel="stylesheet" href="../assets/css/guide.css"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Workspace 與 Project 設定：幫 AI 畫好工作邊界", "description": "白話搞懂 Workspace 與新版 Project 的差別，一步步建立你的第一個 Project，並理解 Local Mode 與 New Worktree。", "inLanguage": "zh-Hant", "isPartOf": "Antigravity 零基礎入門指南"}</script>
+  <script>try{if(JSON.parse(localStorage.getItem("agy_guide_theme"))==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+</head>
+<body data-page-id="page_03" data-root-prefix="../">
+<a class="skip-link" href="#main-content">跳至正文內容</a>
+
+<header class="topbar" role="banner">
+  <button type="button" class="mobile-menu" id="mobile-menu-btn" aria-controls="cookbook-sidebar" aria-expanded="false" aria-label="開啟章節目錄">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true">A</span>
+    <span>
+      <span>Antigravity Starter</span>
+      <span class="brand-sub">零基礎 AI 開發環境指南</span>
+    </span>
+  </a>
+  <div class="topbar-crumb" aria-label="目前位置">
+    <span>Part II · 工作區、規則與技能</span>
+    <span aria-hidden="true">/</span>
+    <span class="topbar-crumb-num">03</span>
+    <span class="topbar-done-badge" id="topbar-done-badge" aria-live="polite">✓ 已完成</span>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="search-button" id="global-search-btn" aria-label="搜尋指南內容">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>搜尋</span>
+      <kbd>⌘K</kbd>
+    </button>
+    <a class="ai-pill-link" href="../llms.txt" title="給 AI 讀取的純文字索引">llms.txt</a>
+    <button type="button" class="icon-button" id="theme-toggle-btn" aria-label="切換深淺色主題"></button>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+<aside class="sidebar" id="cookbook-sidebar" aria-label="章節目錄">
+  <nav class="lesson-nav" aria-label="教學章節">
+    <div class="nav-group"><h2>總覽 · 起步地圖</h2><a class="lesson-link" data-page-target="page_00" href="../index.html"><span class="lesson-number">00</span><span>總覽與學習地圖</span><span class="lesson-check" aria-hidden="true">✓</span></a></div><div class="nav-group"><h2>Part I · 啟動與介面導覽</h2><a class="lesson-link" data-page-target="page_01" href="../pages/01-install-and-startup.html"><span class="lesson-number">01</span><span>安裝與第一次啟動</span><span class="lesson-check" aria-hidden="true">✓</span></a><a class="lesson-link" data-page-target="page_02" href="../pages/02-interface-tour.html"><span class="lesson-number">02</span><span>介面大解剖 (App &amp; IDE)</span><span class="lesson-check" aria-hidden="true">✓</span></a></div><div class="nav-group"><h2>Part II · 工作區、規則與技能</h2><a class="lesson-link selected" aria-current="page" data-page-target="page_03" href="../pages/03-workspace-and-project.html"><span class="lesson-number">03</span><span>Workspace 與 Project</span><span class="lesson-check" aria-hidden="true">✓</span></a><a class="lesson-link" data-page-target="page_04" href="../pages/04-agents-md-and-rules.html"><span class="lesson-number">04</span><span>AGENTS.md 與 Rules</span><span class="lesson-check" aria-hidden="true">✓</span></a><a class="lesson-link" data-page-target="page_05" href="../pages/05-skills-project-and-global.html"><span class="lesson-number">05</span><span>Project &amp; Global Skills</span><span class="lesson-check" aria-hidden="true">✓</span></a></div><div class="nav-group"><h2>Part III · 模型、終端機與實戰</h2><a class="lesson-link" data-page-target="page_06" href="../pages/06-models-and-thinking-effort.html"><span class="lesson-number">06</span><span>模型與 Thinking Effort</span><span class="lesson-check" aria-hidden="true">✓</span></a><a class="lesson-link" data-page-target="page_07" href="../pages/07-cli-quickstart.html"><span class="lesson-number">07</span><span>Antigravity CLI (agy)</span><span class="lesson-check" aria-hidden="true">✓</span></a><a class="lesson-link" data-page-target="page_08" href="../pages/08-commands-mcp-and-first-project.html"><span class="lesson-number">08</span><span>指令、MCP 與實戰</span><span class="lesson-check" aria-hidden="true">✓</span></a></div><div class="nav-group"><h2>附錄 · 詞典與提示詞庫</h2><a class="lesson-link" data-page-target="page_09" href="../pages/09-glossary-and-prompts.html"><span class="lesson-number">09</span><span>名詞詞典與 Prompt 庫</span><span class="lesson-check" aria-hidden="true">✓</span></a></div>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="progress-label">
+      <span>學習進度</span>
+      <strong id="sidebar-progress-count">0 <span>/ 10</span></strong>
+    </div>
+    <div class="progress-track" aria-hidden="true"><i id="sidebar-progress-fill"></i></div>
+    <div class="progress-foot">
+      <span>自動儲存於瀏覽器</span>
+      <button type="button" id="reset-progress-btn">重設</button>
+    </div>
+  </div>
+</aside>
+
+<dialog id="search-dialog" aria-label="搜尋指南"></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
+  <div class="reset-dialog-inner">
+    <h3 id="reset-dialog-title" style="margin:0 0 8px;">確定重設學習進度？</h3>
+    <p style="margin:0;font-size:14px;color:var(--muted);">這會清除本瀏覽器中已勾選的章節完成狀態，但不會影響深淺色主題設定。</p>
+    <div class="reset-dialog-actions">
+      <button type="button" class="btn-pill-light" id="reset-cancel-btn">取消</button>
+      <button type="button" class="btn-pill-dark" id="reset-confirm-btn">確認重設</button>
+    </div>
+  </div>
+</dialog>
+
+<main class="cookbook-main" id="main-content">
+  <article class="page-inner">
+    <header class="chapter-header">
+  <div class="chapter-meta-row">
+    <div class="eyebrow-pill"><span class="eyebrow-dot"></span>03 · Part II · 工作區、規則與技能 · 約 5 分鐘</div>
+    <div class="chapter-tools">
+      <button type="button" class="md-copy-btn" id="copy-page-md-btn" data-raw-md="../raw/03-workspace-and-project.md">複製本頁 Markdown</button>
+      <a class="md-copy-btn" href="../raw/03-workspace-and-project.md" target="_blank">檢視 .md</a>
+    </div>
+  </div>
+  <h1 class="chapter-title">Workspace 與 Project 設定：幫 AI 畫好工作邊界</h1>
+  <p class="chapter-lead">把 AI 請進電腦幫忙前，最重要的一步是告訴它「你可以碰哪幾個資料夾、不能碰哪裡」。在 Antigravity 裡，這個邊界就是 Workspace 與升級版的 Project。</p>
+</header>
+    <section class="content-section" id="workspace-vs-project"><h2>一、Workspace 和 Project 有什麼不同？</h2><p>剛接觸時最容易被這兩個詞搞混。根據 <a href="https://antigravity.google/docs/projects/" target="_blank" rel="noopener">Google Antigravity Projects 官方文件</a>，原本的 <strong>Workspace（工作區）</strong> 綁定單一資料夾；而新版 <strong>Project（專案）</strong> 則更靈活，允許你把「多個相關資料夾」收進同一個專案裡，並各自設定安全權限：</p><figure class="diagram-figure">
+<svg viewBox="0 0 880 360" role="img" aria-label="Workspace 與 Project 結構與模式對照圖" class="guide-svg">
+  <rect x="0" y="0" width="880" height="360" rx="14" fill="var(--sunken)" stroke="var(--line)" stroke-width="1.5"/>
+  <text x="28" y="36" fill="var(--ink)" font-size="16" font-weight="700">Workspace（舊模式）vs. Project（新模式）一圖看懂</text>
+
+  <!-- Left: Workspace -->
+  <rect x="28" y="56" width="386" height="278" rx="12" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/>
+  <rect x="44" y="72" width="136" height="24" rx="12" fill="var(--sunken)"/>
+  <text x="112" y="88" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="700">傳統 Workspace</text>
+  <text x="44" y="122" fill="var(--ink)" font-size="14" font-weight="700">一次只能看「單一資料夾」</text>
+
+  <rect x="64" y="142" width="314" height="84" rx="10" fill="var(--sunken)" stroke="var(--line)" stroke-dasharray="4 3"/>
+  <text x="82" y="170" fill="var(--ink)" font-size="13" font-family="var(--mono)">📁 single-folder/</text>
+  <text x="82" y="194" fill="var(--muted)" font-size="12">• AI 視野被鎖在這一個資料夾內</text>
+  <text x="82" y="214" fill="var(--muted)" font-size="12">• 權限與設定多半沿用整台電腦的全域設定</text>
+
+  <text x="44" y="260" fill="var(--muted)" font-size="12.5">適合：非常單純的單一專案或用 IDE 直接開資料夾。</text>
+  <text x="44" y="284" fill="var(--faint)" font-size="12">限制：若前端與後端分開兩個資料夾，AI 無法同時看。</text>
+
+  <!-- Right: Project -->
+  <rect x="442" y="56" width="410" height="278" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/>
+  <rect x="458" y="72" width="156" height="24" rx="12" fill="var(--accent)"/>
+  <text x="536" y="88" text-anchor="middle" fill="var(--on-accent)" font-size="11.5" font-weight="700">★ Antigravity Project</text>
+  <text x="458" y="122" fill="var(--ink)" font-size="14" font-weight="700">專屬工作空間：跨資料夾 + 獨立安全權限</text>
+
+  <!-- Folder chips -->
+  <rect x="458" y="140" width="118" height="44" rx="8" fill="var(--accent-pale)"/>
+  <text x="517" y="160" text-anchor="middle" fill="var(--accent-ink)" font-size="11.5" font-weight="700">📁 前端資料夾</text>
+  <text x="517" y="176" text-anchor="middle" fill="var(--muted)" font-size="10">Local / Git</text>
+
+  <rect x="588" y="140" width="118" height="44" rx="8" fill="var(--accent-pale)"/>
+  <text x="647" y="160" text-anchor="middle" fill="var(--accent-ink)" font-size="11.5" font-weight="700">📁 筆記/素材庫</text>
+  <text x="647" y="176" text-anchor="middle" fill="var(--muted)" font-size="10">Local Folder</text>
+
+  <rect x="718" y="140" width="118" height="44" rx="8" fill="var(--ok-pale)"/>
+  <text x="777" y="160" text-anchor="middle" fill="var(--ok)" font-size="11.5" font-weight="700">🔒 獨立權限</text>
+  <text x="777" y="176" text-anchor="middle" fill="var(--muted)" font-size="10">Sandbox / Auto</text>
+
+  <!-- Two execution modes -->
+  <rect x="458" y="200" width="182" height="114" rx="8" fill="var(--sunken)" stroke="var(--line)"/>
+  <text x="470" y="222" fill="var(--ink)" font-size="12.5" font-weight="700">Local Mode（本地模式）</text>
+  <text x="470" y="244" fill="var(--muted)" font-size="11.5">直接在你原本的資料夾修改。</text>
+  <text x="470" y="264" fill="var(--muted)" font-size="11.5">改完立刻看到結果。</text>
+  <text x="470" y="294" fill="var(--ok)" font-size="11.5" font-weight="700">★ 新手日常首選</text>
+
+  <rect x="652" y="200" width="184" height="114" rx="8" fill="var(--sunken)" stroke="var(--line)"/>
+  <text x="664" y="222" fill="var(--ink)" font-size="12.5" font-weight="700">New Worktree（隔離分支）</text>
+  <text x="664" y="244" fill="var(--muted)" font-size="11.5">複製出獨立 Git 影分身，</text>
+  <text x="664" y="264" fill="var(--muted)" font-size="11.5">不弄亂原檔案，可同時跑多</text>
+  <text x="664" y="282" fill="var(--muted)" font-size="11.5">個 AI 任務互不打架。</text>
+  <text x="664" y="302" fill="var(--accent-ink)" font-size="11" font-weight="600">→ 大改版 / 進階開發用</text>
+</svg>
+<figcaption>圖 3-1：Workspace 與 Project 的差異。在 Antigravity App 中建立 Project 時，新手先選一個本機資料夾並使用 <strong>Local Mode</strong> 最直覺。</figcaption>
+</figure><div class="table-wrap"><table><thead><tr><th>比較項目</th><th>Workspace（傳統工作區模型）</th><th>Project（Antigravity 新專案模型）</th></tr></thead><tbody><tr><td>資料夾範圍</td><td>嚴格限制在單一個本機資料夾（Repository）內</td><td>可同時包含 1 個或多個資料夾（例如前端 + 文件素材庫）</td></tr><tr><td>設定隔離</td><td>多數設定沿用整台電腦的全域設定</td><td>每個 Project 擁有獨立的 Agent 設定，互不干擾</td></tr><tr><td>安全權限</td><td>較寬鬆的全域權限</td><td>繼承全域權限（Inherit Global）外，還可針對單一專案微調權限</td></tr><tr><td>資料夾類型</td><td>本機資料夾</td><td>支援一般本機資料夾（無 Git）、本機 Git 專案，甚至遠端 SSH Host</td></tr></tbody></table></div></section><section class="content-section" id="create-first-project"><h2>二、小步實作：4 步驟建立你的第一個 Project</h2><ol class="step-list"><li class="step-item"><div class="step-item-title">Step 1：點選左側邊欄的 New Project 圖示</div><div class="step-item-body">在 Antigravity App 左側邊欄找到「資料夾加一個 <code>+</code> 號」的 <strong>New Project</strong> 按鈕點下去。</div></li><li class="step-item"><div class="step-item-title">Step 2：點擊 Add Folder 選擇你的資料夾</div><div class="step-item-body">選擇我們上一章在桌面建好的 <code>antigravity-sandbox</code>（或任何你想讓 AI 幫忙處理的資料夾），然後按 <strong>Create</strong>。</div></li><li class="step-item"><div class="step-item-title">Step 3：選擇執行模式（Local Mode vs. New Worktree Mode）</div><div class="step-item-body">如果你用的是 <strong>Knowledge Work 佈局</strong>，系統會直接幫你在資料夾內開聊，不會跳出這個視窗。<br>如果你用的是 <strong>Software Engineering 佈局</strong> 且資料夾有啟用 Git，開新對話時會讓你選：<br>• <strong>Local Mode（新手選這個）</strong>：AI 直接修改你目前的資料夾，改完馬上看到結果。<br>• <strong>New Worktree Mode（進階）</strong>：為這次對話建一個獨立的 Git 影分身資料夾，不弄髒原本進度，適合同時開多個 AI 並行開發大功能。</div></li><li class="step-item"><div class="step-item-title">Step 4：檢查權限預設值（Permissions）</div><div class="step-item-body">新專案預設採用 <strong>Inherit Global</strong>（繼承全域權限）。在 <strong>Default</strong> 預設模式下，AI 在安全沙盒（Terminal Sandbox）內跑指令會自動進行，但若要動到沙盒外的系統操作，一定會先停下來問你同意；在 <strong>Auto</strong> 模式下則會自動評估風險，只對高風險或不可逆動作暫停詢問。</div></li></ol></section><section class="content-section" id="cli-project-commands"><h2>三、補充：在 CLI 終端機裡怎麼切換 Project？</h2><p>如果你未來使用 Antigravity CLI（<code>agy</code>），也可以用這幾個指令管理 Project（參考 <a href="https://antigravity.google/docs/projects/" target="_blank" rel="noopener">Projects CLI 說明</a>）：</p><div class="code-card"><div class="code-head"><span class="code-label">可複製指令 · Antigravity CLI Project 常用啟動參數</span><button type="button" class="copy-btn" data-copy-target="code-block-1">📋 複製</button></div><pre id="code-block-1"># 1. 直接啟動（使用預設的 default-cli-project）
+agy
+
+# 2. 啟動並立刻建立一個全新的 Project
+agy --new-project
+
+# 3. 指定打開某個已存在的 Project
+agy --project=&lt;你的project_id&gt;
+
+# 4. 在對話進行中，把目前對話複製移轉到另一個 Project
+/fork &lt;目標project_id&gt;</pre></div></section>
+    <footer class="chapter-footer">
+      <div class="complete-bar">
+        <div>
+          <strong style="display:block;font-size:15px;">完成這一頁的學習了嗎？</strong>
+          <span style="font-size:13px;color:var(--muted);">點擊右側按鈕記錄你的學習進度（自動儲存在本機瀏覽器）。</span>
+        </div>
+        <button type="button" class="complete-btn" id="mark-complete-btn">標記本章為已完成 ✓</button>
+      </div>
+      <nav class="pager" aria-label="上下章導覽">
+        <a class="pager-card prev" href="../pages/02-interface-tour.html"><span class="pager-dir">← 上一章 · 02</span><span class="pager-title">介面大解剖 (App &amp; IDE)</span></a>
+        <a class="pager-card next" href="../pages/04-agents-md-and-rules.html"><span class="pager-dir">下一章 · 04 →</span><span class="pager-title">AGENTS.md 與 Rules</span></a>
+      </nav>
+      <div class="site-footnote">
+        <span>內容依據 <a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener">Google Antigravity 官方文件</a> 編寫（繁體中文・專有名詞保留英文）</span>
+        <span>AI 讀取介面：<a href="../llms.txt">llms.txt</a> · <a href="../llms-full.txt">llms-full.txt</a></span>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<script>window.__AGY_SEARCH_INDEX__ = [{"num": "00", "title": "Antigravity 零基礎入門指南：不懂寫程式也能駕馭 AI 開發環境", "summary": "給完全零程式背景新手的 Google Antigravity 完整入門地圖，認識 App、IDE、CLI 與核心觀念。", "href": "index.html", "haystack": "00 antigravity 零基礎入門指南：不懂寫程式也能駕馭 ai 開發環境 總覽與學習地圖 給完全零程式背景新手的 google antigravity 完整入門地圖，認識 app、ide、cli 與核心觀念。 一、白話認識 google antigravity：它不是普通的聊天機器人 二、完整學習路徑（建議依序閱讀，每章 5 分鐘） 三、給人類讀，也給 ai 讀（human & ai readable） "}, {"num": "01", "title": "安裝、登入與第一次啟動 Antigravity", "summary": "一步步下載安裝 Google Antigravity App，登入帳號並選擇最適合非工程師的 Knowledge Work 介面佈局。", "href": "pages/01-install-and-startup.html", "haystack": "01 安裝、登入與第一次啟動 antigravity 安裝與第一次啟動 一步步下載安裝 google antigravity app，登入帳號並選擇最適合非工程師的 knowledge work 介面佈局。 一、下載並安裝 antigravity app（零基礎建議先裝這個） 二、登入帳號與首次啟動關鍵選擇：knowledge work vs. software engineering 三、立刻動手：複製你的第一個「破冰 prompt」 macos macos 13 (ventura) 以上（apple silicon m 系列或 intel） 打開下載的 antigravity.dmg，把圖示拖進 applications（應用程式）資料夾；升級時請選 replace。 windows windows 10 (64-bit) 或 windows 11（x64 / arm64） 雙擊下載的 .exe 安裝檔，照著安裝精靈一路按下一步完成。 linux ubuntu 20+ / debian 10+ / fedora 36+ / rhel 8+ 解壓縮 tar -xzf antigravity.tar.gz 後執行 ./antigravity。 knowledge work（知識工作佈局） knowledge work、science、design、other 介面更清爽！隱藏 git worktree 選擇與 terminal 雜訊，把 files 顯示為 folders，聚焦於文件、產出物與連結。 ★ 完全零程式經驗新手、文字/企劃/研究/設計工作者 software engineering（軟體工程佈局） software engineering、data & analytics（或直接點 skip） 顯示完整的程式碼差異 review、終端機 terminal、git worktree 選項，以及從 cursor / claude code 匯入設定的功能。 想開始寫網頁、用 git 版本控制、或要學完整開發流程時 可複製 prompt · 第一次啟動破冰測試"}, {"num": "02", "title": "零基礎介面大解剖：看懂 Antigravity App 與 IDE", "summary": "徹底破除對開發者介面（IDE）的恐懼！用標註圖解帶你認識 Sidebar、Overview Panel、Side Panel 與編輯器雙欄操作。", "href": "pages/02-interface-tour.html", "haystack": "02 零基礎介面大解剖：看懂 antigravity app 與 ide 介面大解剖 (app & ide) 徹底破除對開發者介面（ide）的恐懼！用標註圖解帶你認識 sidebar、overview panel、side panel 與編輯器雙欄操作。 一、antigravity app 介面四大區域圖解 二、那什麼是 ide？看懂 antigravity ide 與 vs code 擴充套件 三、日常高頻快捷鍵速查表（不用硬背，忘記回來查） 搜尋並切換過去的對話 cmd + k ctrl + k 用檔名快速搜尋並開啟檔案 cmd + p ctrl + p 開啟指令面板（搜尋任何功能） cmd + shift + p ctrl + shift + p 跳進對話輸入框（ide 中附帶選取行） cmd + l ctrl + l 開啟全新的 ai 對話 cmd + n（ide 為 cmd + shift + l） ctrl + n（ide 為 ctrl + shift + l） 顯示 / 隱藏 overview 總覽面板 cmd + option + o ctrl + alt + o 顯示 / 隱藏 side panel 側邊檢視區 cmd + shift + b ctrl + shift + b 左右分割視窗（同時看兩個對話） cmd + d ctrl + d"}, {"num": "03", "title": "Workspace 與 Project 設定：幫 AI 畫好工作邊界", "summary": "白話搞懂 Workspace 與新版 Project 的差別，一步步建立你的第一個 Project，並理解 Local Mode 與 New Worktree。", "href": "pages/03-workspace-and-project.html", "haystack": "03 workspace 與 project 設定：幫 ai 畫好工作邊界 workspace 與 project 白話搞懂 workspace 與新版 project 的差別，一步步建立你的第一個 project，並理解 local mode 與 new worktree。 一、workspace 和 project 有什麼不同？ 二、小步實作：4 步驟建立你的第一個 project 三、補充：在 cli 終端機裡怎麼切換 project？ 資料夾範圍 嚴格限制在單一個本機資料夾（repository）內 可同時包含 1 個或多個資料夾（例如前端 + 文件素材庫） 設定隔離 多數設定沿用整台電腦的全域設定 每個 project 擁有獨立的 agent 設定，互不干擾 安全權限 較寬鬆的全域權限 繼承全域權限（inherit global）外，還可針對單一專案微調權限 資料夾類型 本機資料夾 支援一般本機資料夾（無 git）、本機 git 專案，甚至遠端 ssh host 可複製指令 · antigravity cli project 常用啟動參數"}, {"num": "04", "title": "AGENTS.md 與 Rules：寫給 AI 的長期家規說明書", "summary": "學會用 AGENTS.md 和 .agents/rules/ 讓 AI 永遠記住你的語言習慣、排版風格與專案鐵律，不必每次開新對話都重講一遍。", "href": "pages/04-agents-md-and-rules.html", "haystack": "04 agents.md 與 rules：寫給 ai 的長期家規說明書 agents.md 與 rules 學會用 agents.md 和 .agents/rules/ 讓 ai 永遠記住你的語言習慣、排版風格與專案鐵律，不必每次開新對話都重講一遍。 一、agents.md 是什麼？放在哪裡才會自動生效？ 二、開箱即用：複製你的第一份零基礎萬用 agents.md 三、進階一點點：模組化規則檔與引用外部文件 可複製範本 · agents.md（零基礎友善通用版） 懶人捷徑 · 直接叫 antigravity 幫你建好 agents.md 可複製範例 · .agents/rules/web-design.md（只在改網頁檔時觸發）"}, {"num": "05", "title": "Project Skills 與 Global Skills：幫 AI 裝備可重複使用的技能包", "summary": "搞懂 Rules 與 Skills 的差別，學會把重複流程打包成 Open Agent Skills (SKILL.md)，並清楚分辨專案專用與全域通用路徑。", "href": "pages/05-skills-project-and-global.html", "haystack": "05 project skills 與 global skills：幫 ai 裝備可重複使用的技能包 project & global skills 搞懂 rules 與 skills 的差別，學會把重複流程打包成 open agent skills (skill.md)，並清楚分辨專案專用與全域通用路徑。 一、一秒分辨：什麼該寫成 rule？什麼該做成 skill？ 二、project skills vs. global skills 路徑圖解 三、小步實作：動手做你的第一個 skill（網頁檢查小幫手） 白話比喻 公司的「員工守則與紀律」 特定任務的「多步驟 sop 技能包」 適合放什麼？ 固定約束與不變原則（例如：永遠用繁體中文、禁止硬寫密碼） 可重複執行的工作流（例如：自動整理會議紀錄、發布 github pages、檢查網頁排版） 檔案結構 單一 markdown 檔案 獨立資料夾：<skill-name>/skill.md + 可附帶 scripts/、references/、examples/ 載入方式 常駐或依條件載入系統提示 漸進式載入（progressive context loading）：平時只讀名稱與簡介，用到才讀全文！ 呼叫方式 自動生效（或 manual 模式用 @ 呼叫） ai 依語意自動啟動，或你直接輸入 /<skill-name> 手動召喚 project skill（專案技能） .agents/skills/<技能名稱>/skill.md .agents\\skills\\<技能名稱>\\skill.md 只屬於這個專案的流程（如本網站發布 sop），可隨 git 分享給團隊。 global skill（全域技能） ~/.gemini/config/skills/<技能名稱>/skill.md c:\\users\\<使用者>\\.gemini\\config\\skills\\<技能名稱>\\skill.md 你個人的萬用武器（如寫作風格、個人週報模板），在電腦裡任何專案都能呼叫！ 可複製範本 · .agents/skills/beginner-page-check/skill.md step 3：測試召喚你的新技能！"}, {"num": "06", "title": "模型選擇與 Thinking Effort：挑對大腦，省時又精準", "summary": "白話看懂 Gemini 4 Hydrogen / Neon / Carbon、Claude 5.5 與 Orchestrator 雙模型協作，以及 Low / Medium / High / Extra 思考深度怎麼選。", "href": "pages/06-models-and-thinking-effort.html", "haystack": "06 模型選擇與 thinking effort：挑對大腦，省時又精準 模型與 thinking effort 白話看懂 gemini 4 hydrogen / neon / carbon、claude 5.5 與 orchestrator 雙模型協作，以及 low / medium / high / extra 思考深度怎麼選。 一、antigravity 核心模型一覽（誰適合做什麼？） 二、什麼是 orchestrator？為什麼官方強烈推薦？ 三、thinking effort（思考深度）怎麼選？ gemini 4 hydrogen ★ 所有方案（含 free / plus / pro 試用預設） low / medium / high / extra 快又穩的日常全能手！適合快速改文、寫小腳本、更新文件、建立基礎網頁與單元測試。 orchestrator（推薦預設） 付費 google ai pro / ultra / enterprise 於設定中分別指定規劃者與執行者深度 ★ 日常開發首選！自動結合「強大規劃者 + 快速執行者」，品質高、速度快又省額度。 gemini 4 neon 付費 pro / ultra / enterprise（512k 上下文） low / medium / high / extra 旗艦主力大腦。適合每一步都需要極高推理深度的複雜架構設計或跨專案大重構。 gemini 4 carbon 付費 pro / ultra / enterprise low / medium / high 高強度推理模型，適合複雜系統分析與嚴謹除錯（也是 enterprise 版 orchestrator 預設規劃者）。 claude sonnet 5.5 / opus 5.5 (thinking) 非試用付費 pro / ultra / enterprise 依版本提供 low / medium / high anthropic 推理模型，適合偏好 claude 寫作語感或作為第二意見交互驗證。 可複製指令 · 在 cli 切換模型與 thinking effort"}, {"num": "07", "title": "Antigravity CLI (agy) 零基礎入門：別怕黑底白字", "summary": "給完全沒開過終端機的新手！3 分鐘安裝 agy、看懂 CLI 畫面、掌握安全權限模式與 Esc / rewind / compact / fork 救命四寶。", "href": "pages/07-cli-quickstart.html", "haystack": "07 antigravity cli (agy) 零基礎入門：別怕黑底白字 antigravity cli (agy) 給完全沒開過終端機的新手！3 分鐘安裝 agy、看懂 cli 畫面、掌握安全權限模式與 esc / rewind / compact / fork 救命四寶。 一、怎麼打開終端機並安裝 antigravity cli（agy）？ 二、看懂 agy 互動畫面與三種啟動姿勢 三、新手 cli 救命四寶 & 權限安全設定 macos / linux 一鍵安裝指令 windows (powershell) 一鍵安裝指令 可複製指令 · 三種最常用的 agy 啟動方式 按 esc 鍵 看到 ai 正在做你不想要的搜尋或改檔 立刻中斷當前回合，把游標還給你重新下指令！ 輸入 /rewind（或 /undo） ai 連改了好幾步結果把網頁改壞了 時光倒流！把對話與狀態回溯到上一個正常的時間點。 輸入 /compact 同一個視窗聊了很久、覺得 ai 開始忘東忘西 把前面冗長的對話壓縮成精華摘要，讓記憶視窗重新變清爽。 輸入 /fork 想大膽實驗一種新設計，又怕毀掉目前進度 複製出一個平行實驗分支；實驗失敗就用 /resume 切回原本的主線！"}, {"num": "08", "title": "必學 Slash Commands、MCP 與 10 分鐘實戰專案", "summary": "學會新手最有感的 6 個 Slash Commands（特別是 /grill-me 與 /learn），白話認識 MCP 外部工具連結，並動手完成第一個網頁作品。", "href": "pages/08-commands-mcp-and-first-project.html", "haystack": "08 必學 slash commands、mcp 與 10 分鐘實戰專案 指令、mcp 與實戰 學會新手最有感的 6 個 slash commands（特別是 /grill-me 與 /learn），白話認識 mcp 外部工具連結，並動手完成第一個網頁作品。 一、零基礎最有感的 6 個 slash commands 二、白話認識 mcp（model context protocol）：幫 ai 接上外部工具的萬用插座 三、10 分鐘實戰：一句話做出你的「個人名片網頁」 /grill-me ★ 讓 ai 先訪談你！ 你腦中只有模糊點子、不知怎麼寫 prompt 時，打 /grill-me 讓 ai 一步步問你問題幫你釐清規格。 /plan 先寫計畫書再動工 改版前先請 ai 列出要動哪些檔案、做什麼改變，你點頭同意它才開始寫。 /goal 設定目標自動跑完 把明確的驗收標準交給 ai，讓它一路自主完成與檢查，不用每步停下來問。 /learn 把這次糾正變成永久規則 剛才提醒 ai「以後表格都要對齊」？打 /learn 讓它自動幫你寫進 rules 或 skills！ /browser 派出內建瀏覽器檢查畫面 叫 ai 自己打開剛做好的網頁、截圖檢查排版有沒有跑掉，甚至幫你測試按鈕。 /diff（cli） 互動式檢視修改差異 一眼看清 ai 剛才新增了哪些綠字、刪除了哪些紅字。 範例結構 · ~/.gemini/config/mcp_config.json（支援本機 command 或遠端 url） 可複製實戰 prompt · 打造個人極簡名片網頁"}, {"num": "09", "title": "零基礎英中名詞詞典 & 一鍵複製 Prompt 百寶箱", "summary": "專為非工程師整理的 IDE、CLI、API、MCP、Skills、Git、Worktree、Token 白話詞典，以及 5 組隨時能直接貼上的高頻 Prompt。", "href": "pages/09-glossary-and-prompts.html", "haystack": "09 零基礎英中名詞詞典 & 一鍵複製 prompt 百寶箱 名詞詞典與 prompt 庫 專為非工程師整理的 ide、cli、api、mcp、skills、git、worktree、token 白話詞典，以及 5 組隨時能直接貼上的高頻 prompt。 一、零基礎必懂英文專有名詞白話詞典 二、零基礎一鍵複製 prompt 百寶箱 ide 整合開發環境，就是「寫程式專用的超級 word」 antigravity ide 或 vs code，左邊檔案、中間編輯、右邊 ai 對話。 cli / terminal 命令列介面 / 終端機，純打字指揮電腦的視窗 在 terminal 輸入 agy 啟動 antigravity cli。 prompt 提示詞，就是你打給 ai 的「需求說明」 你在中央對話框輸入的每一段中文指示。 agent（ai 代理） 不只回答文字、還會自己讀檔、改檔、跑工具的 ai 助手 antigravity 裡幫你規劃與實作的主角。 workspace / project 工作區 / 專案，畫定 ai 可以存取的資料夾邊界 在左側邊欄按 new project 加入你的工作資料夾。 rules / agents.md 長期家規說明書，寫一次讓 ai 每次開工都自動遵守 放在專案根目錄的 agents.md 或 ~/.gemini/agents.md。 skills (skill.md) 可重複使用的多步驟 sop 技能包，需要時才載入 放在 .agents/skills/（專案）或 ~/.gemini/config/skills/（全域）。 mcp model context protocol，讓 ai 連接外部 app 的「usb-c 萬用接口」 用來讓 antigravity 讀取 google drive、github、notion 等外部資料。 api / api key 程式之間互相溝通的「點餐窗口」與「專屬通行證密碼」 串接外部服務或使用 sdk 時需要，切記絕對不可公開分享 api key！ git / worktree 檔案的「無限次存檔與時光機」/ 隔離出來的平行分身資料夾 project 裡可選 local mode 或 new worktree mode 防修改打架。 context window / token ai 當下能同時記住的「短期桌面大小」/ 文字計量單位 聊太久桌面變亂時，輸入 /compact 幫它整理桌面！ sandbox（沙盒） 安全防護罩，讓 ai 測試指令時不會弄壞你電腦其他系統檔 antigravity 預設開啟 terminal sandbox 保護你的電腦。 寶箱 1 · 腦中只有模糊想法，讓 ai 訪談我（最推！） 寶箱 2 · 看不懂專案裡一堆檔案，請 ai 當導遊 寶箱 3 · 畫面報錯或跑版了！新手萬用除錯急救 寶箱 4 · 把剛才滿意的流程自動打包成 global skill 寶箱 5 · 把整個專案部署上線成免費 github pages 網站"}];</script>
+<script src="../assets/js/guide.js"></script>
+</body>
+</html>

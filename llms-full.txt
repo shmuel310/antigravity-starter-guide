@@ -1,0 +1,573 @@
+# Antigravity 零基礎入門指南 — 完整單檔版 (llms-full.txt)
+
+> 官方文件來源：https://antigravity.google/docs/getting-started/
+
+
+---
+
+# 00 · Antigravity 零基礎入門指南：不懂寫程式也能駕馭 AI 開發環境
+
+> 從沒寫過一行程式碼、看到開發者介面（IDE）就頭昏？這份指南把 Google Antigravity 拆解成 9 個極小且可立刻照做的步驟：從第一次下載啟動、看懂畫面、設定 Workspace 與 Project、撰寫 AGENTS.md 與 Skills，到挑選 Model 與 Thinking Effort，每頁都附清晰圖解與一鍵複製的 Prompt。
+
+- 分類：總覽
+- 預估閱讀時間：3 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、白話認識 Google Antigravity：它不是普通的聊天機器人
+
+如果你以前用過 ChatGPT 或 Gemini 網頁版，你大概習慣「問問題 → 複製它的回答 → 自己貼到檔案裡」。而 [Google Antigravity](https://antigravity.google/docs/getting-started/) 是新一代的 **Agentic Development Platform（AI 代理開發平台）**：它不只會回答你，而是直接住在你的電腦裡，能夠幫你建資料夾、寫網頁、改檔案、開瀏覽器測試，甚至執行終端機指令。
+
+> **💡 給零基礎新手的定心丸**：**給零基礎新手的定心丸**：你不需要先學 Python、HTML 或背誦任何程式語法。你的角色像專案經理：用繁體中文說出想法、檢查成品、要求微調。專有名詞（IDE / CLI / MCP / API / Skills）皆保留英文並附白話解釋。
+
+*(視覺圖解：`surfaces` — 請於網頁版檢視 SVG 互動圖)*
+
+## 二、完整學習路徑（建議依序閱讀，每章 5 分鐘）
+
+- **01 · 啟動 · 安裝、登入與介面佈局選擇**：下載 Antigravity App，了解首次啟動必選的 Knowledge Work 與 Software Engineering 佈局差異。 (`pages/01-install-and-startup.html`)
+- **02 · 介面 · 零基礎介面大解剖（App 與 IDE）**：一圖看懂左側邊欄、中央對話區、Overview Panel、Side Panel 與 IDE 雙欄操作。 (`pages/02-interface-tour.html`)
+- **03 · 環境 · Workspace 與 Project 設定**：搞懂資料夾、Workspace 與新版 Project 差異，學會 Local Mode 與 New Worktree 安全隔離。 (`pages/03-workspace-and-project.html`)
+- **04 · 記憶 · AGENTS.md 與 Rules 長期規則**：寫一次規則讓 AI 永遠記住你的風格與語言！內含可直接複製的新手萬用 AGENTS.md 範本。 (`pages/04-agents-md-and-rules.html`)
+- **05 · 技能 · Project Skills 與 Global Skills**：把常用流程打包成可重複使用的技能包（SKILL.md），學會區分專案專用與全電腦通用。 (`pages/05-skills-project-and-global.html`)
+- **06 · 大腦 · 模型選擇與 Thinking Effort**：看懂 Gemini 4 Hydrogen / Neon / Carbon 與 Orchestrator，以及 Low 到 Extra 思考深度怎麼挑。 (`pages/06-models-and-thinking-effort.html`)
+- **07 · 終端機 · Antigravity CLI (agy) 零基礎入門**：不再害怕黑底白字！3 分鐘裝好 agy，學會 Esc 急停、/rewind 復原與 /compact 壓縮記憶。 (`pages/07-cli-quickstart.html`)
+- **08 · 實戰 · Slash Commands、MCP 與第一個專案**：用 /grill-me 讓 AI 訪談你的需求、認識 MCP 外部工具連結，10 分鐘做出你的第一個網頁。 (`pages/08-commands-mcp-and-first-project.html`)
+- **09 · 工具箱 · 新手名詞詞典 + 一鍵複製 Prompt 庫**：隨時查閱 IDE/CLI/API/MCP/Git 白話解釋，直接複製 6 組高頻實用 Prompt 開始動手。 (`pages/09-glossary-and-prompts.html`)
+
+## 三、給人類讀，也給 AI 讀（Human & AI Readable）
+
+本網站同時提供 [llms.txt](llms.txt) 與 [llms-full.txt](llms-full.txt)，且每一頁都提供純 Markdown 原檔供 AI Agent 直接讀取。
+
+
+---
+
+# 01 · 安裝、登入與第一次啟動 Antigravity
+
+> 萬事起頭難，所以這一章只做三件極小的事：下載安裝 Antigravity App、登入 Google 帳號、以及做出第一次啟動時最關鍵的「介面佈局選擇」。照著做，5 分鐘內就能送出你的第一句指令。
+
+- 分類：Part I · 啟動與介面導覽
+- 預估閱讀時間：5 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、下載並安裝 Antigravity App（零基礎建議先裝這個）
+
+根據 [Google Antigravity Getting Started 官方文件](https://antigravity.google/docs/getting-started/)，前往 `antigravity.google/download` 依作業系統下載安裝檔：
+
+| 作業系統 | 系統需求 | 安裝方式（一句話照做） |
+| --- | --- | --- |
+| macOS | macOS 13 (Ventura) 以上（Apple Silicon M 系列或 Intel） | 打開下載的 Antigravity.dmg，把圖示拖進 Applications（應用程式）資料夾；升級時請選 Replace。 |
+| Windows | Windows 10 (64-bit) 或 Windows 11（x64 / ARM64） | 雙擊下載的 .exe 安裝檔，照著安裝精靈一路按下一步完成。 |
+| Linux | Ubuntu 20+ / Debian 10+ / Fedora 36+ / RHEL 8+ | 解壓縮 tar -xzf Antigravity.tar.gz 後執行 ./Antigravity。 |
+
+> **ℹ️ 如果你偏好直接用 VS Code 或獨立 IDE？**：Antigravity 同時支援獨立 Antigravity IDE 與 VS Code、JetBrains 等 7 大 IDE 擴充套件。零基礎新手建議先從 Antigravity App 開始。
+
+## 二、登入帳號與首次啟動關鍵選擇：Knowledge Work vs. Software Engineering
+
+個人 Google 帳號（v2.30.0+）首次登入時會詢問工作類型，決定你的初始 Interface Layout（參考 [Getting Started](https://antigravity.google/docs/getting-started/)）：
+
+| 介面佈局 (Interface Layout) | 哪些角色選項會套用？ | 介面長什麼樣子？ | 適合誰？ |
+| --- | --- | --- | --- |
+| Knowledge Work（知識工作佈局） | Knowledge Work、Science、Design、Other | 介面更清爽！隱藏 Git Worktree 選擇與 Terminal 雜訊，把 Files 顯示為 Folders，聚焦於文件、產出物與連結。 | ★ 完全零程式經驗新手、文字/企劃/研究/設計工作者 |
+| Software Engineering（軟體工程佈局） | Software Engineering、Data & Analytics（或直接點 Skip） | 顯示完整的程式碼差異 Review、終端機 Terminal、Git Worktree 選項，以及從 Cursor / Claude Code 匯入設定的功能。 | 想開始寫網頁、用 Git 版本控制、或要學完整開發流程時 |
+
+*(插畫：官方實機截圖 1-1：首次啟動 Antigravity App 時的「What best describes your work?」角色選擇畫面。新手選擇 Knowledge Work 後點 Continue，介面最清爽。（來源：<a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener">Google Antigravity Docs</a>）)*
+
+*(插畫：官方實機截圖 1-2：完成設定後的主畫面對話框（Home message box），上方會提供 3 個可直接點擊套用的 Starter Prompts，幫新手無痛踏出第一步。（來源：<a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener">Google Antigravity Docs</a>）)*
+
+> **💡 選錯完全沒關係！隨時可以一鍵切換**：隨時可在 `Settings > General > Interface Layout` 即時切換，無須重啟。
+
+## 三、立刻動手：複製你的第一個「破冰 Prompt」
+
+1. **Step 1：在桌面建立一個空資料夾**：在桌面建立名為 `antigravity-sandbox` 的空資料夾（建議用英文命名）。
+2. **Step 2：在 Antigravity App 中開啟對話**：將下方破冰 Prompt 貼進對話框並送出：
+
+**可複製 Prompt · 第一次啟動破冰測試**
+```text
+你好！我是完全沒有寫程式經驗的新手，這是我第一次使用 Google Antigravity。
+請用繁體中文（專有名詞保留英文）簡短告訴我：
+1. 你現在可以看到我電腦裡的哪些資料夾或檔案？
+2. 如果我想在 10 分鐘內做出一個極簡的個人介紹網頁，接下來建議我做的第一步是什麼？
+請先回答我，暫時不要修改任何檔案。
+```
+
+> **🛡️ 新手安全好習慣：加上「暫時不要修改任何檔案」**：初期練習時加上「暫時不要修改任何檔案」，能安心觀察 AI 行為。
+
+
+---
+
+# 02 · 零基礎介面大解剖：看懂 Antigravity App 與 IDE
+
+> 很多人第一次打開開發工具（IDE）就被滿螢幕的按鈕和視窗嚇退。其實不管畫面看起來多專業，Antigravity App 和 IDE 的核心邏輯都只有一句話：「左邊找檔案、中間聊需求、右邊看成果」。
+
+- 分類：Part I · 啟動與介面導覽
+- 預估閱讀時間：6 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、Antigravity App 介面四大區域圖解
+
+*(視覺圖解：`app_layout` — 請於網頁版檢視 SVG 互動圖)*
+
+*(插畫：官方實機截圖 2-1：Antigravity App 實際運作畫面，右上角 Overview Panel 清楚列出 Review、Files、Terminal、Plugins 與 AI 產出的 Artifacts（Walkthrough 與 Implementation Plan）。（來源：<a href="https://antigravity.google/docs/side-panel/" target="_blank" rel="noopener">Side panel and Overview panel</a>）)*
+
+*(插畫：官方實機截圖 2-2：右側 Side Panel 支援多分頁並排檢視檔案、Walkthrough 與內建瀏覽器，按 Cmd+T / Ctrl+T 可開啟 New Tab 搜尋專案檔案或網址。（來源：<a href="https://antigravity.google/docs/side-panel/" target="_blank" rel="noopener">Side panel and Overview panel</a>）)*
+
+*(插畫：官方實機截圖 2-3：點擊 Overview Panel 右上角「⋯」開啟 Customize Sections，可自由勾選要顯示或隱藏的區塊（例如 Artifacts、Documents、Subagents）。（來源：<a href="https://antigravity.google/docs/side-panel/" target="_blank" rel="noopener">Side panel and Overview panel</a>）)*
+
+依照 [Side panel and Overview panel 官方文件](https://antigravity.google/docs/side-panel/)，四大區域分工如下：
+
+1. **① 左側邊欄（Sidebar）：你的專案與設定抽屜**：**左側邊欄 Sidebar**：管理 Projects、對話紀錄、Customizations（Skills/Rules/MCP）與 Settings。
+2. **② 中央對話區（Conversation）：指揮 AI 的主戰場**：**中央對話區 Conversation**：用自然語言下指令，輸入 `/` 叫出指令、輸入 `@` 引用檔案。
+3. **③ 右側總覽面板（Overview Panel）：AI 的工作清單**：**Overview Panel**（`Cmd+Option+O` / `Ctrl+Alt+O`）：顯示 Review、Files、Terminal、Plugins 與 AI 產出的 Artifacts。
+4. **④ 側邊檢視面板（Side Panel）：邊聊邊看成品的分頁區**：**Side Panel**（`Cmd+Shift+B` / `Ctrl+Shift+B`）：以分頁顯示檔案、Diff 差異、內建瀏覽器與終端機；`Cmd+D` 可分割視窗。
+
+## 二、那什麼是 IDE？看懂 Antigravity IDE 與 VS Code 擴充套件
+
+**IDE**（整合開發環境）就像專為專案檔案設計的超級編輯器：左邊檔案樹、中間編輯區、右邊 Antigravity Agent Side Panel。
+
+*(視覺圖解：`ide_layout` — 請於網頁版檢視 SVG 互動圖)*
+
+*(插畫：官方實機截圖 2-4：Antigravity IDE 真實介面，左半部為檔案編輯器，右半部為 Agent Side Panel 與模型選擇器。（來源：<a href="https://antigravity.google/docs/getting-started/" target="_blank" rel="noopener">Google Antigravity Docs</a>）)*
+
+> **🎯 新手在 IDE 裡只需要背 2 個快捷鍵！**：IDE 必學 2 鍵：`Cmd+L`（`Ctrl+L`）將選取行送進右側 AI 對話框；`Cmd+Shift+L` 開新對話。
+
+## 三、日常高頻快捷鍵速查表（不用硬背，忘記回來查）
+
+| 功能說明 | macOS 快捷鍵 | Windows / Linux 快捷鍵 |
+| --- | --- | --- |
+| 搜尋並切換過去的對話 | Cmd + K | Ctrl + K |
+| 用檔名快速搜尋並開啟檔案 | Cmd + P | Ctrl + P |
+| 開啟指令面板（搜尋任何功能） | Cmd + Shift + P | Ctrl + Shift + P |
+| 跳進對話輸入框（IDE 中附帶選取行） | Cmd + L | Ctrl + L |
+| 開啟全新的 AI 對話 | Cmd + N（IDE 為 Cmd + Shift + L） | Ctrl + N（IDE 為 Ctrl + Shift + L） |
+| 顯示 / 隱藏 Overview 總覽面板 | Cmd + Option + O | Ctrl + Alt + O |
+| 顯示 / 隱藏 Side Panel 側邊檢視區 | Cmd + Shift + B | Ctrl + Shift + B |
+| 左右分割視窗（同時看兩個對話） | Cmd + D | Ctrl + D |
+
+
+---
+
+# 03 · Workspace 與 Project 設定：幫 AI 畫好工作邊界
+
+> 把 AI 請進電腦幫忙前，最重要的一步是告訴它「你可以碰哪幾個資料夾、不能碰哪裡」。在 Antigravity 裡，這個邊界就是 Workspace 與升級版的 Project。
+
+- 分類：Part II · 工作區、規則與技能
+- 預估閱讀時間：5 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、Workspace 和 Project 有什麼不同？
+
+根據 [Projects 官方文件](https://antigravity.google/docs/projects/)，Workspace 綁定單一資料夾，而新版 Project 可跨多個資料夾並擁有獨立設定與權限。
+
+*(視覺圖解：`workspace_vs_project` — 請於網頁版檢視 SVG 互動圖)*
+
+| 比較項目 | Workspace（傳統工作區模型） | Project（Antigravity 新專案模型） |
+| --- | --- | --- |
+| 資料夾範圍 | 嚴格限制在單一個本機資料夾（Repository）內 | 可同時包含 1 個或多個資料夾（例如前端 + 文件素材庫） |
+| 設定隔離 | 多數設定沿用整台電腦的全域設定 | 每個 Project 擁有獨立的 Agent 設定，互不干擾 |
+| 安全權限 | 較寬鬆的全域權限 | 繼承全域權限（Inherit Global）外，還可針對單一專案微調權限 |
+| 資料夾類型 | 本機資料夾 | 支援一般本機資料夾（無 Git）、本機 Git 專案，甚至遠端 SSH Host |
+
+## 二、小步實作：4 步驟建立你的第一個 Project
+
+1. **Step 1：點選左側邊欄的 New Project 圖示**：點擊左側邊欄的 `New Project`（資料夾加 `+` 號）。
+2. **Step 2：點擊 Add Folder 選擇你的資料夾**：點 `Add Folder` 選取目標資料夾，按下 `Create`。
+3. **Step 3：選擇執行模式（Local Mode vs. New Worktree Mode）**：新手選 **Local Mode** 直接編輯當前資料夾；進階大改版或多代理並行時再選 **New Worktree Mode**。
+4. **Step 4：檢查權限預設值（Permissions）**：預設為 `Inherit Global` + `Default` 沙盒模式，安全無虞；高風險操作皆會暫停詢問你。
+
+## 三、補充：在 CLI 終端機裡怎麼切換 Project？
+
+在 CLI 中管理 Project 的常用指令：
+
+**可複製指令 · Antigravity CLI Project 常用啟動參數**
+```bash
+# 1. 直接啟動（使用預設的 default-cli-project）
+agy
+
+# 2. 啟動並立刻建立一個全新的 Project
+agy --new-project
+
+# 3. 指定打開某個已存在的 Project
+agy --project=<你的project_id>
+
+# 4. 在對話進行中，把目前對話複製移轉到另一個 Project
+/fork <目標project_id>
+```
+
+
+---
+
+# 04 · AGENTS.md 與 Rules：寫給 AI 的長期家規說明書
+
+> 你是否常覺得每次開一個新對話，都要重新跟 AI 說「請用繁體中文」、「不要改我原本的配色」、「解釋要白話」？把這些固定規矩寫進 AGENTS.md，Antigravity 每次啟動就會自動背起來！
+
+- 分類：Part II · 工作區、規則與技能
+- 預估閱讀時間：6 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、AGENTS.md 是什麼？放在哪裡才會自動生效？
+
+根據 [Rules 官方文件](https://antigravity.google/docs/rules/)，`AGENTS.md`（或 `GEMINI.md`）是不需 YAML 表頭的純 Markdown 規則檔，預設 `always_on` 永遠生效。
+
+*(視覺圖解：`agents_md_hierarchy` — 請於網頁版檢視 SVG 互動圖)*
+
+> **⚠️ 新手最常踩的 3 個小坑（官方文件重點提醒）**：三大注意事項：1) 不掃描子資料夾；2) `.agents/rules/` 僅扁平掃描第一層 `.md`；3) `trigger` 必須用 snake_case（`always_on`、`model_decision`、`glob`、`manual`）。
+
+## 二、開箱即用：複製你的第一份零基礎萬用 AGENTS.md
+
+可直接複製下方範本，儲存為專案根目錄的 `AGENTS.md`（或全域 `~/.gemini/AGENTS.md`）：
+
+**可複製範本 · AGENTS.md（零基礎友善通用版）**
+```markdown
+# 專案協作規則 (AGENTS.md)
+
+## 1. 語言與溝通風格
+- 一律使用**繁體中文**與我對話和撰寫文件註解。
+- 技術專有名詞（如 IDE、CLI、API、MCP、Git、HTML、CSS、Skills）請保留英文原文，不要硬翻中文。
+- 我是零程式基礎的學習者，解釋技術概念時請用日常比喻，避免堆疊術語。
+
+## 2. 修改檔案前的安全守則
+- 在進行超過 1 個檔案的修改或刪除動作前，請先用條列式說明你的計畫，等我說「好」再動手。
+- 絕對不要把任何 API Key、密碼或個人私密資訊寫進公開檔案中。
+
+## 3. 視覺與排版偏好
+- 網頁字體優先使用 Noto Sans TC 與無襯線字體，確保中文閱讀舒適。
+- 每個完成的頁面都要同時支援電腦與手機螢幕（Responsive Design）。
+- 完成修改後，請主動告訴我「你改了哪些檔案」以及「我該怎麼打開檢查結果」。
+```
+
+**懶人捷徑 · 直接叫 Antigravity 幫你建好 AGENTS.md**
+```text
+請幫我在目前這個 Project 的根目錄建立一個名為 AGENTS.md 的檔案，內容記錄：一律使用繁體中文回覆（技術專有名詞保留英文）、動手改多個檔案前先給我簡短計畫確認、以及完成後主動告訴我怎麼檢查成果。
+```
+
+## 三、進階一點點：模組化規則檔與引用外部文件
+
+大型專案可拆分至 `.agents/rules/*.md` 並搭配 YAML `trigger` 控制載入時機（上限單檔 24 KB、總計 20,000 tokens）：
+
+**可複製範例 · .agents/rules/web-design.md（只在改網頁檔時觸發）**
+```yaml
+---
+trigger: glob
+globs: "*.html, *.css"
+description: "網頁視覺設計與無障礙對比度規範"
+---
+# 網頁設計規則
+1. 主色使用工程藍 #00669e，背景保持乾淨留白。
+2. 內文字級不小於 16px，確保深淺色模式文字對比清晰。
+3. 參考設計指南：@[設計規範](../docs/design-notes.md)
+```
+
+> **ℹ️ 在哪裡檢查目前載入了哪些 Rules？**：可在 App 的 `Customizations > Installed > Skills & Rules` 或 IDE 面板頂端 `⋯ > Customizations > Rules` 查看與新增。
+
+
+---
+
+# 05 · Project Skills 與 Global Skills：幫 AI 裝備可重複使用的技能包
+
+> 如果說 AGENTS.md 是 AI 的「長期家規」，那麼 Skills（技能）就是 AI 的「標準作業流程手冊（SOP）」。做過一次滿意的流程，打包成 Skill，以後只要打一個斜線指令就能一鍵重現！
+
+- 分類：Part II · 工作區、規則與技能
+- 預估閱讀時間：6 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、一秒分辨：什麼該寫成 Rule？什麼該做成 Skill？
+
+[Antigravity 官方文件](https://antigravity.google/docs/rules/) 的黃金區分準則：
+
+| 比較維度 | Rules（例如 AGENTS.md） | Agent Skills（SKILL.md 資料夾包） |
+| --- | --- | --- |
+| 白話比喻 | 公司的「員工守則與紀律」 | 特定任務的「多步驟 SOP 技能包」 |
+| 適合放什麼？ | 固定約束與不變原則（例如：永遠用繁體中文、禁止硬寫密碼） | 可重複執行的工作流（例如：自動整理會議紀錄、發布 GitHub Pages、檢查網頁排版） |
+| 檔案結構 | 單一 Markdown 檔案 | 獨立資料夾：<skill-name>/SKILL.md + 可附帶 scripts/、references/、examples/ |
+| 載入方式 | 常駐或依條件載入系統提示 | 漸進式載入（Progressive Context Loading）：平時只讀名稱與簡介，用到才讀全文！ |
+| 呼叫方式 | 自動生效（或 manual 模式用 @ 呼叫） | AI 依語意自動啟動，或你直接輸入 /<skill-name> 手動召喚 |
+
+## 二、Project Skills vs. Global Skills 路徑圖解
+
+Antigravity 採用 Open Agent Skills Standard（參考 [Workflows to Skills](https://antigravity.google/docs/migration/workflows-to-skills/)），依存放路徑分為 Project Skill 與 Global Skill：
+
+*(視覺圖解：`skills_tree` — 請於網頁版檢視 SVG 互動圖)*
+
+| 技能類型 | 存放路徑（macOS / Linux） | 存放路徑（Windows） | 適用情境 |
+| --- | --- | --- | --- |
+| Project Skill（專案技能） | .agents/skills/<技能名稱>/SKILL.md | .agents\skills\<技能名稱>\SKILL.md | 只屬於這個專案的流程（如本網站發布 SOP），可隨 Git 分享給團隊。 |
+| Global Skill（全域技能） | ~/.gemini/config/skills/<技能名稱>/SKILL.md | C:\Users\<使用者>\.gemini\config\skills\<技能名稱>\SKILL.md | 你個人的萬用武器（如寫作風格、個人週報模板），在電腦裡任何專案都能呼叫！ |
+
+## 三、小步實作：動手做你的第一個 Skill（網頁檢查小幫手）
+
+1. **Step 1：建立技能資料夾（可用終端機，或直接請 AI 建）**：建立技能資料夾 `.agents/skills/beginner-page-check/` 或 `~/.gemini/config/skills/beginner-page-check/`。
+2. **Step 2：放入標準 SKILL.md（必備 name 與 description）**：在資料夾內建立 `SKILL.md`，開頭務必包含 `name` 與 `description`：
+
+**可複製範本 · .agents/skills/beginner-page-check/SKILL.md**
+```markdown
+---
+name: beginner-page-check
+description: 檢查目前專案中的 HTML 網頁是否適合新手與手機閱讀，確認連結有效、圖片有替代文字且沒有破版。當使用者說「幫我檢查網頁」或準備發布網站前使用。
+---
+
+# 網頁發布前檢查 SOP
+
+請依序執行以下檢查，並用繁體中文條列回報結果：
+
+1. **標題與語系檢查**：確認每個 HTML 都有 `<title>` 與 `lang="zh-Hant"`。
+2. **連結檢查**：檢查所有內部相對連結（href / src）指向的檔案是否真實存在。
+3. **行動裝置友善度**：確認 `<meta name="viewport" ...>` 存在，且沒有固定超寬元素導致手機橫向捲動。
+4. **總結建議**：先列出「已通過項目」，再列出「建議修復項目」並詢問是否由你直接修復。
+```
+
+**Step 3：測試召喚你的新技能！**
+```text
+/beginner-page-check
+```
+
+> **ℹ️ 如果你以前用過舊版的 Workflows？**：舊版 `.agents/workflows/*.md` 可在 Antigravity App v2.12.0+ 輸入 `/migrate-workflows` 一鍵自動遷移為 Skills。
+
+
+---
+
+# 06 · 模型選擇與 Thinking Effort：挑對大腦，省時又精準
+
+> 對話框下面有一排模型名稱，旁邊還有 Low / Medium / High / Extra，到底差在哪？這一章用最直覺的方式，讓你 30 秒學會依照任務難度挑對大腦。
+
+- 分類：Part III · 模型、終端機與實戰
+- 預估閱讀時間：6 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、Antigravity 核心模型一覽（誰適合做什麼？）
+
+根據 [Choose a model 官方文件](https://antigravity.google/docs/models/)，各模型定位與方案可用性如下：
+
+| 模型名稱 | 可用方案 | 支援 Thinking Level | 白話定位與最佳使用時機 |
+| --- | --- | --- | --- |
+| Gemini 4 Hydrogen | ★ 所有方案（含 Free / Plus / Pro 試用預設） | Low / Medium / High / Extra | 快又穩的日常全能手！適合快速改文、寫小腳本、更新文件、建立基礎網頁與單元測試。 |
+| Orchestrator（推薦預設） | 付費 Google AI Pro / Ultra / Enterprise | 於設定中分別指定規劃者與執行者深度 | ★ 日常開發首選！自動結合「強大規劃者 + 快速執行者」，品質高、速度快又省額度。 |
+| Gemini 4 Neon | 付費 Pro / Ultra / Enterprise（512K 上下文） | Low / Medium / High / Extra | 旗艦主力大腦。適合每一步都需要極高推理深度的複雜架構設計或跨專案大重構。 |
+| Gemini 4 Carbon | 付費 Pro / Ultra / Enterprise | Low / Medium / High | 高強度推理模型，適合複雜系統分析與嚴謹除錯（也是 Enterprise 版 Orchestrator 預設規劃者）。 |
+| Claude Sonnet 5.5 / Opus 5.5 (Thinking) | 非試用付費 Pro / Ultra / Enterprise | 依版本提供 Low / Medium / High | Anthropic 推理模型，適合偏好 Claude 寫作語感或作為第二意見交互驗證。 |
+
+## 二、什麼是 Orchestrator？為什麼官方強烈推薦？
+
+*(插畫：圖 6-0：Orchestrator 不是「只挑一個模型」，而是讓規劃者（Planner）與執行者（Executor）在同一個任務中自動接力合作。)*
+
+**Orchestrator** 讓 Planner（預設 Gemini 4 Neon）與 Executor（預設 Gemini 4 Hydrogen）在單一對話內自動接力：
+
+1. **1. Planner 先看現場並寫計畫**：Planner 先唯讀探索專案並擬定實作計畫。
+2. **2. Executor 高速動手實作**：Executor 接手改檔、建置與測試。
+3. **3. 卡關自動回報、完工自動總驗收**：遇錯自動交還 Planner 修正計畫，最後由 Planner 驗收成果。
+
+*(插畫：官方實機截圖 6-1：在 Settings → Models → Orchestrator Settings 中，可分別指定預設的規劃者（Orchestrator Model）與執行者（Executor Model）及各自的思考深度。（來源：<a href="https://antigravity.google/docs/models/" target="_blank" rel="noopener">Choose a model</a>）)*
+
+## 三、Thinking Effort（思考深度）怎麼選？
+
+*(視覺圖解：`model_effort_matrix` — 請於網頁版檢視 SVG 互動圖)*
+
+在 CLI 中可用 [`/effort`](https://antigravity.google/docs/cli/commands/effort/) 開啟刻度尺調整，或啟動時指定 `--effort`：
+
+**可複製指令 · 在 CLI 切換模型與 Thinking Effort**
+```bash
+# 1. 開啟互動式思考深度刻度尺（← / → 調整，Enter 確認）
+/effort
+
+# 2. 開啟互動式模型選單（可選單一模型，或選 Orchestrator 按 Tab 調規劃者/執行者）
+/model
+
+# 3. 啟動 CLI 時直接指定模型與最高思考深度 (xhigh)
+agy --model gemini-4-neon-xhigh
+
+# 4. 啟動 CLI 時直接指定 Orchestrator
+agy --model "Orchestrator (Neon)"
+```
+
+> **ℹ️ 小提醒：選用 Orchestrator 時為何 /effort 不能按？**：Orchestrator 的思考深度需在 `/model` 或 App 的 `Orchestrator Settings` 分別設定，因此 `/effort` 不單獨套用。
+
+
+---
+
+# 07 · Antigravity CLI (agy) 零基礎入門：別怕黑底白字
+
+> 很多人覺得終端機（Terminal / CLI）是駭客才用的東西。其實 Antigravity CLI（指令叫 agy）就是「沒有多餘按鈕、啟動超快的純文字版 Antigravity」，學會 5 個指令就能像高手一樣飛快工作！
+
+- 分類：Part III · 模型、終端機與實戰
+- 預估閱讀時間：6 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、怎麼打開終端機並安裝 Antigravity CLI（agy）？
+
+1. **Step 1：打開你電腦內建的終端機**：macOS 開啟 `Terminal`；Windows 開啟 `PowerShell`。
+2. **Step 2：貼上官方一鍵安裝指令**：貼上官方安裝指令（來源：[Getting Started](https://antigravity.google/docs/getting-started/)）：
+
+**macOS / Linux 一鍵安裝指令**
+```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+# 安裝完後輸入這行檢查版本，看到版本號就代表成功！
+agy --version
+```
+
+**Windows (PowerShell) 一鍵安裝指令**
+```bash
+irm https://antigravity.google/cli/install.ps1 | iex
+
+# 檢查是否安裝成功
+agy --version
+```
+
+## 二、看懂 agy 互動畫面與三種啟動姿勢
+
+*(視覺圖解：`cli_tui` — 請於網頁版檢視 SVG 互動圖)*
+
+**可複製指令 · 三種最常用的 agy 啟動方式**
+```bash
+# 姿勢 1：先進入專案資料夾，再啟動互動聊天介面
+cd ~/Desktop/antigravity-sandbox
+agy
+
+# 姿勢 2：啟動同時先丟出第一句話（互動模式）
+agy -i "請幫我看看這個資料夾裡有哪些檔案"
+
+# 姿勢 3：只問一個問題、印出答案就自動結束（單次模式 -p）
+agy -p "請幫我寫一句專業的 Git commit 訊息"
+```
+
+> **💡 超實用小技巧：在對話框裡打 ! 與 @**：CLI 必學技巧：`@` 自動補全檔案路徑、`!` 直接跑 shell 指令、`Ctrl+V` 直接貼上截圖除錯。
+
+## 三、新手 CLI 救命四寶 & 權限安全設定
+
+依據 [CLI Best Practices](https://antigravity.google/docs/cli/best-practices/)，掌握以下四個控制指令即可安心操作：
+
+| 救命招式 | 什麼時候用？ | 效果說明 |
+| --- | --- | --- |
+| 按 Esc 鍵 | 看到 AI 正在做你不想要的搜尋或改檔 | 立刻中斷當前回合，把游標還給你重新下指令！ |
+| 輸入 /rewind（或 /undo） | AI 連改了好幾步結果把網頁改壞了 | 時光倒流！把對話與狀態回溯到上一個正常的時間點。 |
+| 輸入 /compact | 同一個視窗聊了很久、覺得 AI 開始忘東忘西 | 把前面冗長的對話壓縮成精華摘要，讓記憶視窗重新變清爽。 |
+| 輸入 /fork | 想大膽實驗一種新設計，又怕毀掉目前進度 | 複製出一個平行實驗分支；實驗失敗就用 /resume 切回原本的主線！ |
+
+按 `Shift+Tab` 可切換執行模式，輸入 `/config` 或 `/permissions` 可管理安全權限（設定檔位於 `~/.gemini/antigravity-cli/settings.json`）。
+
+
+---
+
+# 08 · 必學 Slash Commands、MCP 與 10 分鐘實戰專案
+
+> 觀念都打通了，最後來裝備 Antigravity 最強大的內建斜線指令（Slash Commands）與 MCP 外部擴充能力，然後用 10 分鐘親手做出你的第一個網頁！
+
+- 分類：Part III · 模型、終端機與實戰
+- 預估閱讀時間：7 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、零基礎最有感的 6 個 Slash Commands
+
+在 App 與 CLI 皆可使用的 6 個高頻 Slash Commands：
+
+| 指令 | 白話功能 | 零基礎使用場景舉例 |
+| --- | --- | --- |
+| /grill-me | ★ 讓 AI 先訪談你！ | 你腦中只有模糊點子、不知怎麼寫 Prompt 時，打 /grill-me 讓 AI 一步步問你問題幫你釐清規格。 |
+| /plan | 先寫計畫書再動工 | 改版前先請 AI 列出要動哪些檔案、做什麼改變，你點頭同意它才開始寫。 |
+| /goal | 設定目標自動跑完 | 把明確的驗收標準交給 AI，讓它一路自主完成與檢查，不用每步停下來問。 |
+| /learn | 把這次糾正變成永久規則 | 剛才提醒 AI「以後表格都要對齊」？打 /learn 讓它自動幫你寫進 Rules 或 Skills！ |
+| /browser | 派出內建瀏覽器檢查畫面 | 叫 AI 自己打開剛做好的網頁、截圖檢查排版有沒有跑掉，甚至幫你測試按鈕。 |
+| /diff（CLI） | 互動式檢視修改差異 | 一眼看清 AI 剛才新增了哪些綠字、刪除了哪些紅字。 |
+
+## 二、白話認識 MCP（Model Context Protocol）：幫 AI 接上外部工具的萬用插座
+
+**MCP（Model Context Protocol）** 就像 AI 的 USB-C 萬用接口，讓 Antigravity 能安全連接外部工具（Google Drive、GitHub、Notion、資料庫等）。
+
+MCP 設定檔位置：全域 `~/.gemini/config/mcp_config.json`、專案 `<workspace>/.agents/mcp_config.json`（亦可從 App 的 Marketplace 一鍵安裝）。
+
+**範例結構 · ~/.gemini/config/mcp_config.json（支援本機 command 或遠端 url）**
+```json
+{
+  "mcpServers": {
+    "my-remote-tool": {
+      "url": "https://example.com/mcp"
+    },
+    "my-local-tool": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/folder"]
+    }
+  }
+}
+```
+
+## 三、10 分鐘實戰：一句話做出你的「個人名片網頁」
+
+1. **Step 1：打開你的 Project（例如 antigravity-sandbox）**：打開 Project，選擇 `Gemini 4 Hydrogen` 或 `Orchestrator`（`Medium`）。
+2. **Step 2：複製下方實戰 Prompt 貼進對話框**：替換下方 Prompt 內的個人資訊並送出：
+
+**可複製實戰 Prompt · 打造個人極簡名片網頁**
+```text
+/plan
+我想在目前這個資料夾裡做一個單頁式的「個人簡介名片網頁 (index.html)」。
+
+我的資訊：
+- 名字：[輸入你的名字或暱稱]
+- 一句話自我介紹：[例如：熱愛學習 AI 工具與跨領域創作]
+- 三個我正在關注的主題：[主題一、主題二、主題三]
+
+設計要求：
+1. 全部寫在單一 index.html 檔案裡（不需要安裝任何複雜套件），我雙擊就能用瀏覽器打開。
+2. 視覺風格乾淨清爽（白底黑字、點綴藍色 #00669e），附帶一個「深淺色模式切換」按鈕。
+3. 請先給我簡短的實作計畫，我確認後再幫我建立檔案，完成後用內建瀏覽器幫我檢查畫面有沒有跑版。
+```
+
+> **🎉 恭喜！你已經完成第一個 AI 協作專案**：完成後直接雙擊 `index.html` 即可在瀏覽器預覽，並隨時用中文對話微調。
+
+
+---
+
+# 09 · 零基礎英中名詞詞典 & 一鍵複製 Prompt 百寶箱
+
+> 看到英文縮寫就腦袋當機？把這頁加入書籤！上半部用最接地氣的生活比喻解釋所有必懂專有名詞，下半部提供 5 組零基礎最常需要的「一鍵複製 Prompt」。
+
+- 分類：附錄 · 詞典與提示詞庫
+- 預估閱讀時間：5 分鐘
+- 官方參考文件：https://antigravity.google/docs/getting-started/
+
+## 一、零基礎必懂英文專有名詞白話詞典
+
+| 英文名詞 | 白話翻譯與生活比喻 | 在 Antigravity 裡怎麼碰到它？ |
+| --- | --- | --- |
+| IDE | 整合開發環境，就是「寫程式專用的超級 Word」 | Antigravity IDE 或 VS Code，左邊檔案、中間編輯、右邊 AI 對話。 |
+| CLI / Terminal | 命令列介面 / 終端機，純打字指揮電腦的視窗 | 在 Terminal 輸入 agy 啟動 Antigravity CLI。 |
+| Prompt | 提示詞，就是你打給 AI 的「需求說明」 | 你在中央對話框輸入的每一段中文指示。 |
+| Agent（AI 代理） | 不只回答文字、還會自己讀檔、改檔、跑工具的 AI 助手 | Antigravity 裡幫你規劃與實作的主角。 |
+| Workspace / Project | 工作區 / 專案，畫定 AI 可以存取的資料夾邊界 | 在左側邊欄按 New Project 加入你的工作資料夾。 |
+| Rules / AGENTS.md | 長期家規說明書，寫一次讓 AI 每次開工都自動遵守 | 放在專案根目錄的 AGENTS.md 或 ~/.gemini/AGENTS.md。 |
+| Skills (SKILL.md) | 可重複使用的多步驟 SOP 技能包，需要時才載入 | 放在 .agents/skills/（專案）或 ~/.gemini/config/skills/（全域）。 |
+| MCP | Model Context Protocol，讓 AI 連接外部 App 的「USB-C 萬用接口」 | 用來讓 Antigravity 讀取 Google Drive、GitHub、Notion 等外部資料。 |
+| API / API Key | 程式之間互相溝通的「點餐窗口」與「專屬通行證密碼」 | 串接外部服務或使用 SDK 時需要，切記絕對不可公開分享 API Key！ |
+| Git / Worktree | 檔案的「無限次存檔與時光機」/ 隔離出來的平行分身資料夾 | Project 裡可選 Local Mode 或 New Worktree Mode 防修改打架。 |
+| Context Window / Token | AI 當下能同時記住的「短期桌面大小」/ 文字計量單位 | 聊太久桌面變亂時，輸入 /compact 幫它整理桌面！ |
+| Sandbox（沙盒） | 安全防護罩，讓 AI 測試指令時不會弄壞你電腦其他系統檔 | Antigravity 預設開啟 Terminal Sandbox 保護你的電腦。 |
+
+## 二、零基礎一鍵複製 Prompt 百寶箱
+
+**寶箱 1 · 腦中只有模糊想法，讓 AI 訪談我（最推！）**
+```text
+/grill-me
+我有一個初步想法：[簡短寫下你想做的工具或網頁]。
+我完全不會寫程式，請一次只問我 2–3 個簡單選擇題，幫我把需求釐清清楚，等我們對齊後再開始規劃。
+```
+
+**寶箱 2 · 看不懂專案裡一堆檔案，請 AI 當導遊**
+```text
+我剛打開這個專案資料夾，看不太懂裡面的檔案結構。
+請用完全零程式背景也能懂的繁體中文，列出最重要的 5 個檔案分別負責什麼，並告訴我如果想改畫面文字應該看哪一個檔。暫時不要修改任何檔案。
+```
+
+**寶箱 3 · 畫面報錯或跑版了！新手萬用除錯急救**
+```text
+剛才測試時遇到了這個問題：[貼上錯誤訊息，或直接 Ctrl+V 貼上截圖]。
+請先用白話告訴我「為什麼會發生這個問題」，給我 1–2 個修正方案，我同意後再幫我修好並驗證。
+```
+
+**寶箱 4 · 把剛才滿意的流程自動打包成 Global Skill**
+```text
+剛才我們一起完成的這個流程非常好用！
+請幫我把它整理成一個標準的 Global Skill，存放在 ~/.gemini/config/skills/[輸入英文技能名]/SKILL.md，加上清楚的 YAML name 與 description，讓我以後在任何專案輸入 /[輸入英文技能名] 就能直接呼叫。
+```
+
+**寶箱 5 · 把整個專案部署上線成免費 GitHub Pages 網站**
+```text
+我想把目前這個資料夾裡的靜態網頁放到 GitHub Pages 免費公開分享。
+我是新手，請幫我檢查是否已備妥 index.html 與 .nojekyll 檔、確認所有連結都是相對路徑，並一步步告訴我在 GitHub 網頁上該點哪幾個按鈕開啟 GitHub Pages。
+```

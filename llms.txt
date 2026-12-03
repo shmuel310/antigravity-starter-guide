@@ -1,0 +1,19 @@
+# Antigravity 零基礎入門指南
+
+> 從完全不懂程式碼到駕馭 AI 代理與開發環境（Traditional Chinese, English technical terms preserved. Grounded in https://antigravity.google/docs/getting-started/）
+
+## Chapters (Markdown Mirrors)
+
+- [00 · Antigravity 零基礎入門指南：不懂寫程式也能駕馭 AI 開發環境](raw/00-overview.md): 給完全零程式背景新手的 Google Antigravity 完整入門地圖，認識 App、IDE、CLI 與核心觀念。
+- [01 · 安裝、登入與第一次啟動 Antigravity](raw/01-install-and-startup.md): 一步步下載安裝 Google Antigravity App，登入帳號並選擇最適合非工程師的 Knowledge Work 介面佈局。
+- [02 · 零基礎介面大解剖：看懂 Antigravity App 與 IDE](raw/02-interface-tour.md): 徹底破除對開發者介面（IDE）的恐懼！用標註圖解帶你認識 Sidebar、Overview Panel、Side Panel 與編輯器雙欄操作。
+- [03 · Workspace 與 Project 設定：幫 AI 畫好工作邊界](raw/03-workspace-and-project.md): 白話搞懂 Workspace 與新版 Project 的差別，一步步建立你的第一個 Project，並理解 Local Mode 與 New Worktree。
+- [04 · AGENTS.md 與 Rules：寫給 AI 的長期家規說明書](raw/04-agents-md-and-rules.md): 學會用 AGENTS.md 和 .agents/rules/ 讓 AI 永遠記住你的語言習慣、排版風格與專案鐵律，不必每次開新對話都重講一遍。
+- [05 · Project Skills 與 Global Skills：幫 AI 裝備可重複使用的技能包](raw/05-skills-project-and-global.md): 搞懂 Rules 與 Skills 的差別，學會把重複流程打包成 Open Agent Skills (SKILL.md)，並清楚分辨專案專用與全域通用路徑。
+- [06 · 模型選擇與 Thinking Effort：挑對大腦，省時又精準](raw/06-models-and-thinking-effort.md): 白話看懂 Gemini 4 Hydrogen / Neon / Carbon、Claude 5.5 與 Orchestrator 雙模型協作，以及 Low / Medium / High / Extra 思考深度怎麼選。
+- [07 · Antigravity CLI (agy) 零基礎入門：別怕黑底白字](raw/07-cli-quickstart.md): 給完全沒開過終端機的新手！3 分鐘安裝 agy、看懂 CLI 畫面、掌握安全權限模式與 Esc / rewind / compact / fork 救命四寶。
+- [08 · 必學 Slash Commands、MCP 與 10 分鐘實戰專案](raw/08-commands-mcp-and-first-project.md): 學會新手最有感的 6 個 Slash Commands（特別是 /grill-me 與 /learn），白話認識 MCP 外部工具連結，並動手完成第一個網頁作品。
+- [09 · 零基礎英中名詞詞典 & 一鍵複製 Prompt 百寶箱](raw/09-glossary-and-prompts.md): 專為非工程師整理的 IDE、CLI、API、MCP、Skills、Git、Worktree、Token 白話詞典，以及 5 組隨時能直接貼上的高頻 Prompt。
+
+## Full Single-File Corpus
+- [llms-full.txt](llms-full.txt): Complete handbook concatenated in Markdown for single-fetch AI ingestion.
